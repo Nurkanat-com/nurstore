@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NurStore — магазин игр и сообщество</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="topbar">
+    <div class="logo">◉ <span>NurStore</span></div>
+    <div class="top-right">
+      <select id="langSelect" class="lang-select" title="Язык интерфейса">
+        <option value="ru">RU</option>
+        <option value="kz">KZ</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="themeBtn" class="icon-btn" title="Сменить тему">☀️</button>
+      <button id="bell" class="icon-btn hidden" title="Уведомления">🔔<span id="badge" class="badge hidden">0</span></button>
+      <span id="wallet" class="wallet hidden" title="Пополнить кошелёк"></span>
+      <button id="myProfileBtn" class="user-pill hidden"></button>
+      <button id="loginBtn" class="btn-blue" data-i18n="login">Войти</button>
+      <button id="registerBtn" class="btn-green" data-i18n="register">Регистрация</button>
+      <button id="logoutBtn" class="btn-ghost hidden" data-i18n="logout">Выйти</button>
+    </div>
+  </div>
+  <nav>
+    <a href="#store" data-view="store" class="active" data-i18n="nav_store">МАГАЗИН</a>
+    <a href="#library" data-view="library" data-i18n="nav_library">БИБЛИОТЕКА</a>
+    <a href="#community" data-view="community"><span data-i18n="nav_community">СООБЩЕСТВО</span><span id="navChatBadge" class="mini-badge hidden">0</span></a>
+    <a href="#profile" data-view="profile" id="navProfile" class="hidden" data-i18n="nav_profile">МОЙ ПРОФИЛЬ</a>
+    <a href="#admin" data-view="admin" id="navAdmin" class="hidden" style="color:#f5c542" data-i18n="nav_admin">⚙ АДМИН-ПАНЕЛЬ</a>
+  </nav>
+</header>
+<div id="notifPanel" class="panel hidden"></div>
+
+<main>
+  <!-- МАГАЗИН -->
+  <section id="view-store">
+    <div class="hero">
+      <div class="hero-grid"></div>
+      <h1 data-i18n="hero_title">ЧЁРНАЯ ПЯТНИЦА</h1>
+      <p id="saleNote" data-i18n="hero_sub">Скидки до 70% на сотни игр</p>
+      <div id="ageNotice" class="age-banner hidden" data-i18n="age_notice">🔞 Включён режим 18-: игры с рейтингом 18+ скрыты</div>
+    </div>
+
+    <div class="featured-head">
+      <h2 data-i18n="featured_title">Популярное и рекомендуемое</h2>
+      <button id="topupBtn" class="gift" data-i18n="topup_btn">💳 Пополнить кошелёк</button>
+    </div>
+    <div class="carousel">
+      <button class="arrow" id="prev">‹</button>
+      <div id="slide" class="slide"></div>
+      <button class="arrow" id="next">›</button>
+    </div>
+
+    <div class="filters">
+      <input id="q" type="search" data-i18n-ph="search_ph" placeholder="Поиск по названию…">
+      <select id="genre"><option value="" data-i18n="all_genres">Все жанры</option></select>
+      <label><span data-i18n="up_to">до</span> <input id="maxPrice" type="number" min="0" step="500" data-i18n-ph="price_ph" placeholder="цена, ₸"></label>
+      <select id="sort">
+        <option value="" data-i18n="sort_rec">Рекомендуемые</option>
+        <option value="discount" data-i18n="sort_disc">Размер скидки</option>
+        <option value="price_asc" data-i18n="sort_asc">Цена: по возрастанию</option>
+        <option value="price_desc" data-i18n="sort_desc">Цена: по убыванию</option>
+      </select>
+    </div>
+    <div class="catalog-meta"><span id="catalogCount" class="muted"></span></div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="muted hidden" data-i18n="not_found">По вашему запросу ничего не найдено.</p>
+  </section>
+
+  <!-- БИБЛИОТЕКА -->
+  <section id="view-library" class="hidden">
+    <h2 data-i18n="lib_title">Моя библиотека</h2>
+    <div id="libGrid" class="grid"></div>
+    <h2 data-i18n="orders_title">История покупок и PDF-чеки</h2>
+    <div class="table-wrap"><table id="orders"></table></div>
+  </section>
+
+  <!-- СООБЩЕСТВО -->
+  <section id="view-community" class="hidden">
+    <div class="comm-header">
+      <div>
+        <h2 data-i18n="comm_title">Сообщество NurStore</h2>
+        <p class="muted" data-i18n="comm_sub">Находите игроков, общайтесь в личном чате, просматривайте библиотеки и отзывы.</p>
+      </div>
+      <div class="comm-tabs">
+        <button class="tab-btn active" data-ctab="players" data-i18n="tab_players">Игроки</button>
+        <button class="tab-btn" data-ctab="friends"><span data-i18n="tab_friends">Мои друзья и чат</span> <span id="reqBadge" class="mini-badge hidden">0</span></button>
+        <button class="tab-btn" data-ctab="reviews" data-i18n="tab_reviews">Лента отзывов</button>
+      </div>
+    </div>
+
+    <div id="ctab-players">
+      <div class="filters">
+        <input id="playerSearch" type="search" data-i18n-ph="player_search_ph" placeholder="Поиск игрока по нику, имени или фамилии…">
+      </div>
+      <div id="playersGrid" class="players-grid"></div>
+    </div>
+
+    <div id="ctab-friends" class="hidden">
+      <div id="friendsContainer"></div>
+    </div>
+
+    <div id="ctab-reviews" class="hidden">
+      <div id="reviewsFeed" class="reviews-list"></div>
+    </div>
+  </section>
+
+  <!-- ПРОФИЛЬ ИГРОКА -->
+  <section id="view-profile" class="hidden">
+    <div id="profileView"></div>
+  </section>
+
+  <!-- АДМИН-ПАНЕЛЬ -->
+  <section id="view-admin" class="hidden">
+    <div class="comm-header">
+      <div>
+        <h2 data-i18n="admin_title">⚙ Панель администратора NurStore</h2>
+        <p class="muted" data-i18n="admin_sub">Управление ценами, скидками, путями запуска игр и блокировка аккаунтов.</p>
+      </div>
+      <button class="btn-green" id="adminNewGameBtn" data-i18n="admin_add_game">+ Добавить новую игру</button>
+    </div>
+
+    <h3 data-i18n="admin_games_h">Управление играми, ценами и .exe файлами</h3>
+    <div class="table-wrap"><table id="adminGamesTable"></table></div>
+
+    <h3 style="margin-top:26px" data-i18n="admin_users_h">Управление пользователями и баны</h3>
+    <div class="filters">
+      <input id="adminUserSearch" type="search" data-i18n-ph="admin_user_ph" placeholder="Поиск пользователя по логину или email…">
+    </div>
+    <div class="table-wrap"><table id="adminUsersTable"></table></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  <span>◉ NurStore v3.0</span>
+  <span id="priceMode"></span>
+  <span>Java 17 · SQLite · Design Patterns</span>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
