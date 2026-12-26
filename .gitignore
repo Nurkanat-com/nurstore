@@ -1,0 +1,28 @@
+# Maven build output and compiled classes
+target/
+*.jar
+*.class
+
+# SQLite databases and logs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+
+# IDE settings (IntelliJ / Eclipse) and HTML exports
+.idea/
+*.iml
+*.eml
+*.userlibraries
+.classpath
+.project
+.settings/
+.vscode/
+exportToHTML/
+
+# Secrets and env files
+.env
+*.env
+secrets.properties
