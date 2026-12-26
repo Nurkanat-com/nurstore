@@ -11,7 +11,7 @@
 Откройте http://localhost:8080 — демо-аккаунт: **nurdeus / nurdeus123** (на кошельке 50 000 ₸).
 
 Переменные окружения (необязательно): `DB_URL` (по умолчанию `jdbc:sqlite:nurstore.db`), `PORT` (8080),
-`PRICING_MODE` = `BLACK_FRIDAY` (по умолчанию) | `SALE` | `REGULAR`.
+`PRICING_MODE` = `BLACK_FRIDAY` (по умолчанию) | `SALE` | `REGULAR`..
 
 База создаётся автоматически из `src/main/resources/db/schema.sql` и `seed.sql` при первом запуске.
 
