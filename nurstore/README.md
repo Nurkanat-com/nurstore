@@ -38,4 +38,5 @@
 ## Структура
     src/main/java/kz/store/{db,model,factory,pricing,payment,observer,repository,service,web,util}
     src/main/resources/{db/schema.sql, db/seed.sql, static/index.html|style.css|app.js}
-    src/test/java/kz/store/PatternsTest.java
+    src/test/java/kz/store/PatternsTest.java.
+    
